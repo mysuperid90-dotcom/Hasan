@@ -2,66 +2,177 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Family Video Studio</title>
-<link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172f">
+  <title>All-in-One AI Cinematic Studio</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
 <main class="wrap">
-<header class="hero">
-<h1>❤️ Family Video Studio</h1>
-<p>আপনার পরিবারের ছবি দিয়ে Cinematic AI Video তৈরি করুন</p>
-</header>
 
-<section class="panel">
-<h2>১. পারিবারিক ছবি আপলোড</h2>
-<input type="file" id="photo" accept="image/*">
-<img id="preview" class="preview hidden" alt="Family preview">
-</section>
+  <header class="hero">
+    <h1>🎬 AI Cinematic Studio</h1>
+    <p>ছবি থেকে Cinematic Video Prompt ও Voice Over তৈরি করুন</p>
+  </header>
 
-<section class="panel">
-<h2>২. ভিডিও সেটিংস</h2>
-<div class="fields">
-<label>ভিডিওর ধরন
-<select id="style">
-<option>Family Cinematic Movie</option>
-<option>Father & Son Emotional Story</option>
-<option>Family Love Story</option>
-<option>Happy Family Moments</option>
-</select>
-</label>
-<label>দৈর্ঘ্য
-<select id="duration">
-<option>10 seconds</option>
-<option>30 seconds</option>
-<option>60 seconds</option>
-</select>
-</label>
-<label>ভিডিও ফরম্যাট
-<select id="ratio">
-<option value="9:16">TikTok / Reels 9:16</option>
-<option value="16:9">YouTube 16:9</option>
-</select>
-</label>
-</div>
-<button id="makePrompt">Generate Prompt</button>
-</section>
+  <!-- IMAGE UPLOAD -->
+  <section class="panel">
+    <h2>১. ছবি আপলোড করুন</h2>
 
-<section class="panel">
-<h2>৩. AI Video Prompt</h2>
-<textarea id="prompt" rows="14" placeholder="আপনার Prompt এখানে তৈরি হবে"></textarea>
-<button id="copy">Copy Prompt</button>
-<p class="note">AI ভিডিওতে ১০০% Face Match নিশ্চিত করা সম্ভব নয়।</p>
-</section>
+    <div class="upload">
+      <input type="file" id="photo" accept="image/*">
+      <p class="note">আপনার ছবি নির্বাচন করুন</p>
+    </div>
 
-<section class="panel">
-<h2>৪. ভিডিও তৈরি</h2>
-<p id="status">প্রথমে ছবি আপলোড করে Prompt তৈরি করুন।</p>
-<button id="render">Generate Video</button>
-</section>
+    <img
+      id="preview"
+      class="preview hidden"
+      alt="Uploaded image preview"
+    >
+  </section>
+
+  <!-- VIDEO CATEGORY -->
+  <section class="panel">
+    <h2>২. ভিডিও ক্যাটাগরি</h2>
+
+    <label>আপনার পছন্দের ক্যাটাগরি নির্বাচন করুন
+      <select id="style">
+
+        <option value="Solo Portrait">Solo Portrait</option>
+        <option value="Couple Love Story">Couple Love Story</option>
+        <option value="Family Cinematic">Family Cinematic</option>
+        <option value="Father & Son">Father & Son</option>
+        <option value="Mother & Child">Mother & Child</option>
+        <option value="Friends">Friends</option>
+        <option value="Wedding">Wedding Cinematic</option>
+        <option value="Birthday">Birthday Celebration</option>
+        <option value="Travel">Travel & Adventure</option>
+        <option value="Nature">Nature & Landscape</option>
+        <option value="Fashion">Fashion & Modeling</option>
+        <option value="Gaming">Gaming Cinematic</option>
+        <option value="Product">Product Promotion</option>
+        <option value="Business">Business Advertisement</option>
+        <option value="Islamic">Islamic Cinematic</option>
+        <option value="Motivational">Motivational Video</option>
+        <option value="Action">Action Cinematic</option>
+        <option value="Horror">Horror Cinematic</option>
+        <option value="Music">Music Video</option>
+        <option value="Custom">Custom Cinematic</option>
+
+      </select>
+    </label>
+  </section>
+
+  <!-- VIDEO SETTINGS -->
+  <section class="panel">
+    <h2>৩. ভিডিও সেটিংস</h2>
+
+    <div class="fields">
+
+      <label>ভিডিও দৈর্ঘ্য
+        <select id="duration">
+          <option value="10 seconds">10 Seconds</option>
+          <option value="30 seconds">30 Seconds</option>
+          <option value="60 seconds">60 Seconds</option>
+        </select>
+      </label>
+
+      <label>ভিডিও ফরম্যাট
+        <select id="ratio">
+          <option value="9:16">TikTok / Reels (9:16)</option>
+          <option value="16:9">YouTube (16:9)</option>
+          <option value="1:1">Instagram (1:1)</option>
+        </select>
+      </label>
+
+    </div>
+
+    <button id="makePrompt">Generate Cinematic Prompt</button>
+  </section>
+
+  <!-- PROMPT OUTPUT -->
+  <section class="panel">
+    <h2>৪. AI Video Prompt</h2>
+
+    <textarea
+      id="prompt"
+      rows="14"
+      placeholder="আপনার Cinematic Prompt এখানে তৈরি হবে..."
+    ></textarea>
+
+    <button id="copy">Copy Prompt</button>
+
+    <p class="note">
+      AI ভিডিওতে Face Identity Preservation নির্দেশনা ব্যবহার করা হবে।
+      তবে শতভাগ চেহারা মিলের নিশ্চয়তা নেই।
+    </p>
+  </section>
+
+  <!-- VOICE OVER -->
+  <section class="panel">
+    <h2>৫. 🎙️ Voice Over Studio</h2>
+
+    <label>ভয়েসের ভাষা
+      <select id="voiceLanguage">
+        <option value="bn-BD">বাংলা</option>
+        <option value="en-US">English</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="ar-SA">Arabic</option>
+        <option value="ur-PK">Urdu</option>
+      </select>
+    </label>
+
+    <label>ভয়েসের ধরন
+      <select id="voiceType">
+        <option value="male">পুরুষ কণ্ঠ</option>
+        <option value="female">নারী কণ্ঠ</option>
+      </select>
+    </label>
+
+    <label>Voice Over Script
+      <textarea
+        id="voiceScript"
+        rows="5"
+        placeholder="এখানে আপনার ভয়েসের লেখা লিখুন..."
+      ></textarea>
+    </label>
+
+    <button id="speakVoice">🔊 Voice Preview</button>
+    <button id="stopVoice" class="secondary">Stop Voice</button>
+
+    <p class="note">
+      এটি ব্রাউজারের Speech Synthesis ব্যবহার করবে।
+      বাংলা কণ্ঠের প্রাপ্যতা আপনার ডিভাইসের ওপর নির্ভর করবে।
+    </p>
+  </section>
+
+  <!-- STATUS -->
+  <section class="panel">
+    <h2>৬. Studio Status</h2>
+
+    <p id="status">
+      স্বাগতম! প্রথমে একটি ছবি নির্বাচন করুন।
+    </p>
+
+    <button id="render">
+      Generate Video Prompt
+    </button>
+
+    <p class="note">
+      সরাসরি AI ভিডিও তৈরি করতে আলাদা Video Generation API প্রয়োজন।
+    </p>
+  </section>
+
+  <footer>
+    <p>❤️ All-in-One AI Cinematic Studio</p>
+    <p>Powered by Hasan</p>
+  </footer>
+
 </main>
+
 <script src="/app.js"></script>
+
 </body>
 </html>
-
