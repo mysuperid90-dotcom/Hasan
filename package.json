@@ -1,0 +1,13 @@
+{
+  "name": "family-video-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Family photo to cinematic video prompt web app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
