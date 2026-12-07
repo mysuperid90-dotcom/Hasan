@@ -7,10 +7,9 @@ const status = document.getElementById("status");
 photo.addEventListener("change", () => {
   const file = photo.files[0];
   if (!file) return;
-
   preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
-  status.textContent = "ছবি আপলোড হয়েছে!";
+  status.textContent = "ছবি নির্বাচন সম্পন্ন!";
 });
 
 document.getElementById("makePrompt").addEventListener("click", () => {
@@ -19,57 +18,76 @@ document.getElementById("makePrompt").addEventListener("click", () => {
     return;
   }
 
-  const style = document.getElementById("style").value;
+  const category = document.getElementById("style").value;
   const duration = document.getElementById("duration").value;
   const ratio = document.getElementById("ratio").value;
 
-  promptBox.value = `
-Create an ultra-realistic cinematic family video.
+  const prompt = `
+Create an ultra-realistic cinematic video.
 
-VIDEO STYLE: ${style}
+CATEGORY: ${category}
 DURATION: ${duration}
 ASPECT RATIO: ${ratio}
 
-STRICT IDENTITY PRESERVATION:
-Preserve the exact recognizable faces of the father,
-mother and son from the uploaded reference image.
+REFERENCE IMAGE:
+Use the uploaded image as the main visual reference.
 
-Do not change facial features, eyes, nose, lips,
-skin tone, hairstyle, hijab or clothing.
+IDENTITY PRESERVATION:
+If the image contains people, preserve their
+original facial identity, facial features,
+skin tone, hairstyle and clothing.
+Do not replace or alter their faces.
 
-ACTION:
-The father gently places his hand on his son's shoulder.
-The mother smiles warmly.
-The son smiles naturally.
+If the image contains products, nature or objects,
+preserve their original appearance and details.
 
-CAMERA:
-Slow cinematic camera push-in.
-Keep all three faces sharp and stable.
+CINEMATIC CAMERA:
+Professional DSLR quality.
+Smooth camera movement.
+Natural realistic motion.
+Beautiful depth of field.
+Sharp main subject.
+Soft background blur.
 
-VISUAL STYLE:
-Bright natural daylight.
-Vibrant orange gradient sky.
-Rich natural green trees and grass.
-Strong background blur.
+COLOR GRADING:
+Bright cinematic outdoor color grading.
+Vibrant natural colors.
+Rich fresh green vegetation.
+Smooth solid vibrant orange sky gradient
+when the sky is visible.
+Natural daylight.
+Balanced exposure.
 Natural skin tones.
-Professional DSLR cinematic look.
 
-NEGATIVE:
-No face swap, no face morphing, no identity drift,
-no extra people, no distorted hands, no clothing changes.
+QUALITY:
+Ultra realistic.
+High detail.
+Professional cinematic production.
 
-Use the uploaded image as the reference image.
+NEGATIVE PROMPT:
+No face distortion.
+No identity change.
+No extra fingers.
+No deformed objects.
+No flickering.
+No unnatural movement.
+No unwanted people.
+
+Create a beautiful cinematic video
+based on the selected category.
 `;
 
-  status.textContent = "ভিডিও Prompt তৈরি হয়েছে!";
+  promptBox.value = prompt;
+  status.textContent = "আপনার Cinematic Prompt তৈরি হয়েছে!";
 });
 
 document.getElementById("copy").addEventListener("click", async () => {
+  if (!promptBox.value) return;
   await navigator.clipboard.writeText(promptBox.value);
   status.textContent = "Prompt কপি হয়েছে!";
 });
 
 document.getElementById("render").addEventListener("click", () => {
   status.textContent =
-    "Prompt কপি করে Cloud Render-এর Image to Video অপশনে ব্যবহার করুন।";
+    "Prompt তৈরি হয়েছে। এটি AI Video Generator-এ ব্যবহার করুন।";
 });
