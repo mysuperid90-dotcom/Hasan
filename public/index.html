@@ -1,1 +1,67 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Video Studio</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<h1>❤️ Family Video Studio</h1>
+<p>আপনার পরিবারের ছবি দিয়ে Cinematic AI Video তৈরি করুন</p>
+</header>
+
+<section class="panel">
+<h2>১. পারিবারিক ছবি আপলোড</h2>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" class="preview hidden" alt="Family preview">
+</section>
+
+<section class="panel">
+<h2>২. ভিডিও সেটিংস</h2>
+<div class="fields">
+<label>ভিডিওর ধরন
+<select id="style">
+<option>Family Cinematic Movie</option>
+<option>Father & Son Emotional Story</option>
+<option>Family Love Story</option>
+<option>Happy Family Moments</option>
+</select>
+</label>
+<label>দৈর্ঘ্য
+<select id="duration">
+<option>10 seconds</option>
+<option>30 seconds</option>
+<option>60 seconds</option>
+</select>
+</label>
+<label>ভিডিও ফরম্যাট
+<select id="ratio">
+<option value="9:16">TikTok / Reels 9:16</option>
+<option value="16:9">YouTube 16:9</option>
+</select>
+</label>
+</div>
+<button id="makePrompt">Generate Prompt</button>
+</section>
+
+<section class="panel">
+<h2>৩. AI Video Prompt</h2>
+<textarea id="prompt" rows="14" placeholder="আপনার Prompt এখানে তৈরি হবে"></textarea>
+<button id="copy">Copy Prompt</button>
+<p class="note">AI ভিডিওতে ১০০% Face Match নিশ্চিত করা সম্ভব নয়।</p>
+</section>
+
+<section class="panel">
+<h2>৪. ভিডিও তৈরি</h2>
+<p id="status">প্রথমে ছবি আপলোড করে Prompt তৈরি করুন।</p>
+<button id="render">Generate Video</button>
+</section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
+
